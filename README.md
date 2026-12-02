@@ -6,6 +6,13 @@
 
 En una sala de informática, dos reportes sobre un monitor pueden referirse a equipos distintos. Nodo vincula cada falla con el código de la etiqueta de inventario, el correo de contacto y un número de solicitud. La persona que atiende la sala puede distinguir lo pendiente, lo que está revisando y lo que ya resolvió.
 
+## Enlaces de entrega
+
+- Repositorio público en GitHub — <https://github.com/sdsdaasddsasd59-a11y/nodo-taller-william-penaranda>
+- Sitio publicado en GitHub Pages — <https://sdsdaasddsasd59-a11y.github.io/nodo-taller-william-penaranda/>
+
+GitHub Pages publica el contenido de la carpeta raíz de la rama `main`.
+
 ## Ejecución y uso
 
 Extrae la carpeta completa y abre `index.html` en una versión reciente de Chrome, Edge, Firefox o Safari. Todos los recursos están incluidos. También puedes situarte en la carpeta del proyecto, ejecutar `python -m http.server 8000` y abrir [el tablero local](http://localhost:8000/).
@@ -47,16 +54,3 @@ El evento `submit` se captura con `addEventListener`. `preventDefault()` permite
 | 3:00–4:10 | Segundo integrante | Intentar guardar con un correo incompleto. Corregirlo con `aula@example.com`, usar `PC-09` y el asunto «El teclado repite letras». Registrar y señalar el ID asignado. |
 | 4:10–5:15 | Segundo integrante | Buscar `PC-09`, abrir la fila y pasarla a revisión. Filtrar por **En revisión**, marcarla resuelta y consultar **Resueltas**. Recargar y comprobar el estado. |
 | 5:15–6:00 | Segundo integrante y cierre conjunto | Mostrar el historial con `git log --oneline --reverse`. En `js/script.js`, seguir `submit`, `validarCampo()` y `renderizar()`. Explicar por qué abrir el sitio desde otro navegador da un tablero independiente. |
-
-## Git y publicación
-
-Esta entrega usa la alternativa de ZIP y video de la guía. GitHub solicitó autenticación en el entorno de entrega. El repositorio público y la dirección de Pages quedan pendientes de publicación desde la cuenta del equipo.
-
-La carpeta incluye la rama `main` y su historial real. Para publicarla conservando los commits, extrae el ZIP, abre una terminal dentro de `nodo-taller` y ejecuta, con Git y GitHub CLI instalados:
-
-```sh
-gh auth login
-gh repo create nodo-taller --public --source=. --remote=origin --push
-```
-
-En la configuración del repositorio, abre **Settings → Pages**. Selecciona **Deploy from a branch**, la rama **main** y la carpeta **/(root)**. Guarda y espera la dirección que muestre **Visit site**. Comprueba que abre el tablero y añade esa dirección al README antes de copiar ambos enlaces en UVirtual. [Configuración de GitHub Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
