@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163c35">
+  <meta name="description" content="Bitácora local para registrar fallas de la sala de informática y consultar el estado de cada equipo.">
+  <title>Nodo | Bitácora de mantenimiento</title>
+  <link rel="icon" type="image/png" href="assets/nodo.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="#tablero" aria-label="Nodo, ir al tablero">
+        <img src="assets/nodo.png" width="36" height="36" alt="">
+        <span>nodo</span>
+      </a>
+      <span class="nombre-servicio">Mesa de soporte</span>
+      <nav aria-label="Navegación principal">
+        <a href="#tablero">Tablero</a>
+        <a href="#solicitudes">Solicitudes</a>
+        <button class="boton primario" id="abrir-formulario" type="button" aria-haspopup="dialog">
+          <span class="mas" aria-hidden="true"></span>Nueva solicitud
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor" id="principal" tabindex="-1">
+    <section id="tablero" class="portada" aria-labelledby="titulo">
+      <div class="presentacion">
+        <p class="contexto">Sala de informática</p>
+        <h1 id="titulo">Bitácora de <span>mantenimiento</span></h1>
+        <p class="introduccion">Registra las fallas de los equipos y sigue cada solicitud desde el reporte hasta su solución.</p>
+      </div>
+      <!-- Cada vista señala la etiqueta que identifica al equipo en el formulario. -->
+      <div class="guia-equipo" role="group" aria-label="Dónde encontrar el código del equipo">
+        <div class="selector-equipo" role="group" aria-label="Tipo de equipo">
+          <button type="button" data-vista="escritorio" aria-pressed="true">Escritorio</button>
+          <button type="button" data-vista="portatil" aria-pressed="false">Portátil</button>
+        </div>
+        <figure>
+          <img id="imagen-equipo" src="assets/escritorio.png" width="1380" height="636"
+               alt="Computador de escritorio con la etiqueta PC-07 señalada en el costado de la torre.">
+          <figcaption id="pie-equipo" aria-live="polite">Código de inventario en el costado de la torre.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="resumen" aria-labelledby="titulo-resumen">
+      <h2 class="solo-lectores" id="titulo-resumen">Resumen de solicitudes por estado</h2>
+      <dl class="metricas">
+        <div class="metrica">
+          <dt><span class="simbolo simbolo-abierta" aria-hidden="true"></span>Abiertas</dt>
+          <dd id="total-abierta">0</dd>
+        </div>
+        <div class="metrica">
+          <dt><span class="simbolo simbolo-revision" aria-hidden="true"></span>En revisión</dt>
+          <dd id="total-revision">0</dd>
+        </div>
+        <div class="metrica">
+          <dt><span class="simbolo simbolo-resuelta" aria-hidden="true"></span>Resueltas</dt>
+          <dd id="total-resuelta">0</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel" id="solicitudes" aria-labelledby="titulo-lista">
+      <div class="encabezado-lista">
+        <h2 id="titulo-lista" tabindex="-1">Solicitudes</h2>
+        <div class="buscador">
+          <label class="solo-lectores" for="busqueda">Buscar por ID, código de equipo o asunto</label>
+          <input type="search" id="busqueda" placeholder="Buscar por ID, equipo o asunto" autocomplete="off">
+        </div>
+      </div>
+      <div class="barra-filtros">
+        <div class="filtros" role="group" aria-label="Filtrar solicitudes por estado">
+          <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-filtro="abierta" aria-pressed="false">Abiertas</button>
+          <button type="button" data-filtro="revision" aria-pressed="false">En revisión</button>
+          <button type="button" data-filtro="resuelta" aria-pressed="false">Resueltas</button>
+        </div>
+        <span id="cantidad" role="status"></span>
+      </div>
+      <p id="aviso" class="aviso" role="status"></p>
+      <p id="aviso-memoria" class="aviso-memoria" role="status"></p>
+      <noscript>Activa JavaScript para registrar y consultar las solicitudes.</noscript>
+      <ul id="lista" class="lista" aria-label="Solicitudes de mantenimiento"></ul>
+      <div class="vacio" id="vacio" hidden>
+        <p><strong>No hay coincidencias.</strong></p>
+        <p>Prueba con otro código de equipo o cambia el estado.</p>
+        <button type="button" class="boton secundario" id="limpiar-filtros">Mostrar todas</button>
+      </div>
+      <p class="nota-local">El tablero comienza con cuatro ejemplos. Los cambios se guardan en este navegador.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor pie">
+      <span>Nodo · Mesa de soporte</span>
+      <a href="#tablero">Volver al tablero</a>
+    </div>
+  </footer>
+
+  <dialog id="dialogo" aria-labelledby="titulo-formulario" aria-describedby="ayuda-formulario">
+    <div class="cabecera-dialogo">
+      <h2 id="titulo-formulario">Nueva solicitud</h2>
+      <button class="cerrar" type="button" id="cerrar-dialogo" aria-label="Cerrar formulario">×</button>
+    </div>
+    <p id="ayuda-formulario">Anota qué equipo falló y cómo se manifiesta el problema.</p>
+    <form id="formulario" novalidate>
+      <div class="pareja-campos">
+        <div class="campo">
+          <label for="equipo">Código del equipo</label>
+          <input id="equipo" name="equipo" type="text" placeholder="PC-07" maxlength="6" required
+                 spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="ayuda-equipo error-equipo" autofocus>
+          <small id="ayuda-equipo">PC o PT, guion y 2 o 3 dígitos.</small>
+          <small id="error-equipo" class="error"></small>
+        </div>
+        <div class="campo">
+          <label for="correo">Correo de contacto</label>
+          <input id="correo" name="correo" type="email" placeholder="sala@example.com" maxlength="120" required
+                 autocomplete="email" aria-describedby="error-correo">
+          <small id="error-correo" class="error"></small>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="asunto">Asunto</label>
+        <input id="asunto" name="asunto" type="text" placeholder="Ej. El monitor pierde la imagen" minlength="8" maxlength="100"
+               required aria-describedby="ayuda-asunto error-asunto">
+        <small id="ayuda-asunto">Resume la falla en 8 a 100 caracteres.</small>
+        <small id="error-asunto" class="error"></small>
+      </div>
+      <div class="campo">
+        <label for="detalle">Detalle de la falla <span>(opcional)</span></label>
+        <textarea id="detalle" name="detalle" rows="3" maxlength="400" placeholder="¿Cuándo ocurre y qué aparece en pantalla?"
+                  aria-describedby="error-detalle"></textarea>
+        <small id="error-detalle" class="error"></small>
+      </div>
+      <div class="pie-formulario">
+        <p>Registro local. En la práctica puedes usar un correo de ejemplo.</p>
+        <button class="boton primario" type="submit">Registrar solicitud</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- La fila se clona por cada solicitud. details y summary ya admiten teclado. -->
+  <template id="plantilla-solicitud">
+    <li>
+      <details class="solicitud">
+        <summary>
+          <span class="tipo-icono" aria-hidden="true"></span>
+          <span class="texto-fila">
+            <span class="asunto-fila"></span>
+            <span class="referencias"><span class="id-fila"></span><span class="equipo-fila"></span></span>
+          </span>
+          <span class="estado"></span>
+          <span class="desplegar" aria-hidden="true"></span>
+        </summary>
+        <div class="detalle-fila">
+          <p class="descripcion-fila"></p>
+          <dl class="datos-fila">
+            <div><dt>Contacto</dt><dd class="correo-fila"></dd></div>
+            <div><dt>Fecha de registro</dt><dd><time class="fecha-fila"></time></dd></div>
+          </dl>
+          <button type="button" class="boton secundario cambiar-estado"></button>
+        </div>
+      </details>
+    </li>
+  </template>
+</body>
+</html>
