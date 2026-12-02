@@ -102,10 +102,15 @@ async function actualizarDatos(cambio) {
     guardarSolicitudes();
   }
   if (navigator.locks && !soloSesion) {
-    await navigator.locks.request(CLAVE, aplicarCambio);
-  } else {
-    aplicarCambio();
+    try {
+      await navigator.locks.request(CLAVE, aplicarCambio);
+      return;
+    } catch (error) {
+      // Algunos navegadores restringen los bloqueos al abrir un archivo local.
+      if (error.name !== "SecurityError" && error.name !== "NotSupportedError") throw error;
+    }
   }
+  aplicarCambio();
 }
 
 function crearFila(solicitud) {
