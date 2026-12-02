@@ -2,6 +2,8 @@
 
 **Mantenimiento de Computadores y Desarrollo de Aplicaciones Web · 193207**
 
+**Estudiante:** William Peñaranda
+
 En una sala de informática, dos reportes sobre un monitor pueden referirse a equipos distintos. Nodo vincula cada falla con el código de la etiqueta de inventario, el correo de contacto y un número de solicitud. La persona que atiende la sala puede distinguir lo pendiente, lo que está revisando y lo que ya resolvió.
 
 ## Ejecución y uso
@@ -31,20 +33,20 @@ El evento `submit` se captura con `addEventListener`. `preventDefault()` permite
 
 | Integrante | Rol | Responsabilidad en la sustentación |
 | --- | --- | --- |
-| Integrante 1 | Interfaz y accesibilidad | Presentar el caso de la sala, ubicar la etiqueta en ambos equipos y explicar HTML semántico, etiquetas del formulario, cuadrícula y adaptación móvil. Verificar navegación con teclado. |
-| Integrante 2 | Lógica y control de versiones | Demostrar la validación, el registro, los filtros, los cambios de estado y la persistencia. Explicar el recorrido del evento al DOM y mostrar el historial Git. |
+| William Peñaranda | Interfaz y accesibilidad | Presentar el caso de la sala, ubicar la etiqueta en ambos equipos y explicar HTML semántico, etiquetas del formulario, cuadrícula y adaptación móvil. Verificar navegación con teclado. |
+| Segundo integrante | Lógica y control de versiones | Demostrar la validación, el registro, los filtros, los cambios de estado y la persistencia. Explicar el recorrido del evento al DOM y mostrar el historial Git. |
 | Ambos | Verificación funcional | Ejecutar el mismo caso de principio a fin y contrastar lo que aparece en la lista con los tres indicadores. |
 
 ## Sustentación presencial de seis minutos
 
 | Tiempo | Responsable | Qué mostrar y explicar |
 | --- | --- | --- |
-| 0:00–0:45 | Integrante 1 | Identificar el problema de recibir reportes sin código de equipo. Alternar las dos ilustraciones y señalar dónde está la etiqueta. |
-| 0:45–1:45 | Integrante 1 | Abrir `index.html`. Ubicar `nav`, `main`, los `section` y el `label` que enlaza con `equipo`. Usar Tab para llegar al formulario y Escape para cerrarlo. |
-| 1:45–3:00 | Integrante 1 | Abrir `css/styles.css`. Mostrar las dos columnas de `.portada` y la media query de 650 px. Reducir el ancho de la ventana y comprobar cómo se apilan la presentación y la ilustración. |
-| 3:00–4:10 | Integrante 2 | Intentar guardar con un correo incompleto. Corregirlo con `aula@example.com`, usar `PC-09` y el asunto «El teclado repite letras». Registrar y señalar el ID asignado. |
-| 4:10–5:15 | Integrante 2 | Buscar `PC-09`, abrir la fila y pasarla a revisión. Filtrar por **En revisión**, marcarla resuelta y consultar **Resueltas**. Recargar y comprobar el estado. |
-| 5:15–6:00 | Integrante 2 y cierre conjunto | Mostrar el historial con `git log --oneline --reverse`. En `js/script.js`, seguir `submit`, `validarCampo()` y `renderizar()`. Explicar por qué abrir el sitio desde otro navegador da un tablero independiente. |
+| 0:00–0:45 | William Peñaranda | Identificar el problema de recibir reportes sin código de equipo. Alternar las dos ilustraciones y señalar dónde está la etiqueta. |
+| 0:45–1:45 | William Peñaranda | Abrir `index.html`. Ubicar `nav`, `main`, los `section` y el `label` que enlaza con `equipo`. Usar Tab para llegar al formulario y Escape para cerrarlo. |
+| 1:45–3:00 | William Peñaranda | Abrir `css/styles.css`. Mostrar las dos columnas de `.portada` y la media query de 650 px. Reducir el ancho de la ventana y comprobar cómo se apilan la presentación y la ilustración. |
+| 3:00–4:10 | Segundo integrante | Intentar guardar con un correo incompleto. Corregirlo con `aula@example.com`, usar `PC-09` y el asunto «El teclado repite letras». Registrar y señalar el ID asignado. |
+| 4:10–5:15 | Segundo integrante | Buscar `PC-09`, abrir la fila y pasarla a revisión. Filtrar por **En revisión**, marcarla resuelta y consultar **Resueltas**. Recargar y comprobar el estado. |
+| 5:15–6:00 | Segundo integrante y cierre conjunto | Mostrar el historial con `git log --oneline --reverse`. En `js/script.js`, seguir `submit`, `validarCampo()` y `renderizar()`. Explicar por qué abrir el sitio desde otro navegador da un tablero independiente. |
 
 ## Git y publicación
 
