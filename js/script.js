@@ -217,3 +217,110 @@ window.addEventListener("storage", evento => {
     renderizar();
   }
 });
+
+const vistas = {
+  escritorio: {
+    archivo: "assets/escritorio.png",
+    alt: "Computador de escritorio con la etiqueta PC-07 señalada en el costado de la torre.",
+    pie: "Código de inventario en el costado de la torre."
+  },
+  portatil: {
+    archivo: "assets/portatil.png",
+    alt: "Portátil visto desde abajo, con la etiqueta PT-04 señalada en la base.",
+    pie: "Código de inventario en la base del portátil."
+  }
+};
+
+const botonesVista = document.querySelectorAll("[data-vista]");
+for (const boton of botonesVista) {
+  boton.addEventListener("click", () => {
+    const vista = vistas[boton.dataset.vista];
+    const imagen = document.querySelector("#imagen-equipo");
+    imagen.src = vista.archivo;
+    imagen.alt = vista.alt;
+    document.querySelector("#pie-equipo").textContent = vista.pie;
+    for (const opcion of botonesVista) {
+      opcion.setAttribute("aria-pressed", String(opcion === boton));
+    }
+  });
+}
+
+document.querySelector("#abrir-formulario").addEventListener("click", () => dialogo.showModal());
+document.querySelector("#cerrar-dialogo").addEventListener("click", () => dialogo.close());
+
+const campos = [...formulario.querySelectorAll("input, textarea")];
+
+function mensajeDeError(campo) {
+  const valor = campo.value.trim();
+  switch (campo.name) {
+    case "equipo":
+      if (!valor) return "Escribe el código de inventario del equipo.";
+      if (!/^P[CT]-\d{2,3}$/i.test(valor)) return "Usa un código como PC-07 o PT-104.";
+      break;
+    case "correo":
+      if (!valor) return "Escribe un correo de contacto.";
+      if (campo.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) {
+        return "Escribe un correo con usuario y dominio, como sala@example.com.";
+      }
+      break;
+    case "asunto":
+      if (valor.length < 8) return "Describe la falla con al menos 8 caracteres.";
+      break;
+  }
+  if (valor.length > campo.maxLength) return "El límite es de " + campo.maxLength + " caracteres.";
+  return "";
+}
+
+function validarCampo(campo) {
+  const mensaje = mensajeDeError(campo);
+  document.querySelector("#error-" + campo.name).textContent = mensaje;
+  campo.setAttribute("aria-invalid", String(Boolean(mensaje)));
+  return mensaje === "";
+}
+
+formulario.addEventListener("input", evento => {
+  if (evento.target.getAttribute("aria-invalid") === "true") validarCampo(evento.target);
+});
+
+formulario.addEventListener("submit", async evento => {
+  evento.preventDefault();
+  const enviar = formulario.querySelector('[type="submit"]');
+  if (enviar.disabled) return;
+
+  // Se indican todos los errores y se lleva el foco al primero.
+  const invalidos = campos.filter(campo => !validarCampo(campo));
+  if (invalidos.length) {
+    invalidos[0].focus();
+    return;
+  }
+
+  enviar.disabled = true;
+  const datos = new FormData(formulario);
+  let id;
+  try {
+    await actualizarDatos(() => {
+      id = solicitudes.reduce((mayor, solicitud) => Math.max(mayor, solicitud.id), 0) + 1;
+      solicitudes.push({
+        id,
+        equipo: datos.get("equipo").trim().toUpperCase(),
+        correo: datos.get("correo").trim(),
+        asunto: datos.get("asunto").trim(),
+        detalle: datos.get("detalle").trim(),
+        fecha: new Date().toISOString(),
+        estado: "abierta"
+      });
+    });
+  } finally {
+    enviar.disabled = false;
+  }
+
+  formulario.reset();
+  dialogo.close();
+  restablecerFiltros();
+  renderizar();
+  document.querySelector("#solicitud-" + id + " summary").focus();
+  aviso.textContent = codigoSolicitud(id) + " registrada para " + datos.get("equipo").trim().toUpperCase() + ".";
+});
+
+cargarSolicitudes();
+renderizar();
